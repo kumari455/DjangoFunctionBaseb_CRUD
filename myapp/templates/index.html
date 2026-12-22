@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <style>
+        table{
+            border: 1px solid black;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .con{
+            margin-top: 10px;
+        }
+        th{
+            background-color: blueviolet;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        td{
+            padding: 12px;
+            text-align: center;
+        }
+        .add{
+        
+            text-decoration: none;
+            background-color: green;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-left: 10px;
+                   
+        }
+        .edit{
+             text-decoration: none;
+            background-color: blue;
+            color: white;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        .delete{
+             text-decoration: none;
+            background-color: red;
+            color: white;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        h2{
+            text-align: center;
+            text-align: center;
+            font-size: 35px;
+        
+            
+
+        }
+        /* .first{
+            display: flex;
+            text-align: center;
+            justify-content: space-around;
+            margin-bottom: 10px; */
+        
+        .clear{
+            text-decoration: none;
+            border-radius: 5px;
+            background-color: rgb(184, 174, 174);
+            color: black;
+            padding: 8px;
+        }
+        .search{
+            background-color: blueviolet;
+            padding: 8px;
+            color: white;
+            border-radius: 5px;
+        }
+        .input{
+            padding: 8px;
+            border-radius: 5px;
+            width: 50%;
+        }
+        .forms{
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        
+        <h2>Product Management</h2>
+        <div class="forms">
+        <form method="GET" action="{% url 'index' %}">
+            <input type="text" name="search" placeholder="🔍 search product or catogory..." value="{{search}}" class="input">
+            <button type="submit" class="search">🔍 Search</button>
+            <a href="{% url 'index' %}" class="clear">❌Clear</a>
+                    <a href="{% url 'add' %}" class="add">➕Add Products</a>
+        </div>
+        </form>
+        <div class="con">
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>product</th>
+                <th>price</th>
+                <th>category</th>
+                <th>action</th>
+            </tr>
+            {% for p in products %}
+            <tr>
+                <td>{{p.id}}</td>
+                <td>
+                    {% if p.image %}
+                    <img src="{{p.image.url}}" alt="" width="80" height="70" style="object-fit: cover; border-radius: 8px;">
+                    {% else %}
+                    No image
+                    {% endif %}
+                </td>
+                
+                <td>{{p.product}}</td>
+                <td>{{p.price}}</td>
+                <td>{{p.category}}</td>
+                <td>
+                    <a href="{% url 'edit' p.id %}" class="edit">🖋️Edit</a>
+                    <a href="{% url 'delete' p.id %}" class="delete">🗑️Delete</a>
+                    {% empty %}
+                    <td colspan="5">No Products Found</td>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    </div>
+</body>
+</html>

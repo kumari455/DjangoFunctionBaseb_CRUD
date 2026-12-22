@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Product - ProductHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 15px;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        /* Input Fields */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 5px rgba(79,70,229,0.2);
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button, .cancel {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .update-btn {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .update-btn:hover {
+            background: blue;
+        }
+
+        .cancel {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .cancel:hover {
+            background: blue;
+            color: white;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 18px;
+            }
+
+            .form-card {
+                padding: 25px 20px;
+            }
+        }
+        h1{
+            text-align: center;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+        <h1>Add Product</h1>
+
+    <div class="container">
+
+        <div class="form-card">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Product Image</label>
+
+                    <input type="file"
+                           name="image"
+                           placeholder="Upload image" accept="image/*">
+
+                <div class="form-group">
+                    <label>Product Name</label>
+
+                    <input type="text"
+                           name="product"
+                           
+                           placeholder="Enter product name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Price</label>
+
+                    <input type="number"
+                           name="price"
+                           
+                           placeholder="Enter product price"
+                           min="0"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Category</label>
+
+                    <input type="text"
+                           name="category"
+                        
+                           placeholder="Enter category"
+                           required>
+                </div>
+
+                <div class="buttons">
+
+                    <button type="submit"
+                            class="update-btn">
+                        Save
+                    </button>
+
+                    <a href="{% url 'index' %}"
+                       class="cancel">
+                        Back
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
